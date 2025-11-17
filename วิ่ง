@@ -1,0 +1,19 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local gui = script.Parent
+local speedBox = gui:WaitForChild("SpeedBox")
+local applyButton = gui:WaitForChild("ApplyButton")
+
+applyButton.MouseButton1Click:Connect(function()
+    local speedValue = tonumber(speedBox.Text)
+
+    -- ตรวจสอบว่าผู้เล่นกรอกเป็นตัวเลขจริงไหม
+    if speedValue and speedValue > 0 then
+        humanoid.WalkSpeed = speedValue
+        print("Set WalkSpeed to:", speedValue)
+    else
+        warn("กรุณากรอกตัวเลขความเร็วให้ถูกต้อง")
+    end
+end)
